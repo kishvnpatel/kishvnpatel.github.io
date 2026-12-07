@@ -218,3 +218,74 @@ body {
         margin-bottom: 40px;
     }
 }
+
+/* ===== OTHER PRODS. PAGE ===== */
+
+/* Pushes the whole page content toward the right */
+.other-container {
+    margin: 40px 0 100px 0;
+    padding: 0 40px 0 12vw;
+}
+
+.page-title {
+    margin: 0 0 60px 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* Every project is indented the same amount compared to the page title */
+.prod-item {
+    max-width: 720px;
+    margin: 0 0 90px 60px; /* 60px = indent. Change to taste */
+}
+
+.prod-name {
+    margin: 0 0 15px 0;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.prod-points {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+/* Reserved space for three pictures under each project */
+.prod-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.photo-slot,
+.prod-photos img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    display: block;
+}
+
+/* Empty placeholder look. It disappears once a real <img> replaces it */
+.photo-slot {
+    border: 1px dashed rgba(252, 245, 229, 0.25);
+    box-sizing: border-box;
+}
+
+.prod-photos img {
+    object-fit: cover;
+}
+
+/* Phones: smaller staircase, stacked photos */
+@media (max-width: 700px) {
+    .other-container {
+        padding: 0 20px;
+    }
+    .prod-item {
+        margin-left: 24px;
+    }
+    .prod-photos {
+        grid-template-columns: 1fr;
+    }
+}
