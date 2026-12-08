@@ -70,17 +70,72 @@ body {
     display: block;
 }
 
-/* Mobile Tweak */
-@media (max-width: 600px) {
+/* Both link groups sit next to the logo so the navbar is symmetrical:
+   FILM / OTHER PRODS. / PHOTOGRAPHY  [logo]  ABOUT / BUSINESS */
+.navbar > .nav-links:first-child {
+    justify-content: flex-end;
+    padding-right: 40px; /* space between the links and the logo */
+}
+
+.nav-right {
+    justify-content: flex-start;
+    padding-left: 40px;
+}
+
+/* Tablet / small laptop: tighten the navbar so five links fit beside the logo */
+@media (max-width: 1050px) and (min-width: 761px) {
     .navbar {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        justify-items: center;
+        padding: 20px 1rem;
+    }
+    .nav-links {
+        gap: 14px;
+    }
+    .nav-links a {
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+    .navbar > .nav-links:first-child {
+        padding-right: 16px;
+    }
+    .nav-right {
+        padding-left: 16px;
     }
     .logo img {
-        height: 200px; /* Shrinks logo on phones so it's not massive */
+        height: 110px;
     }
-    .nav-spacer { display: none; }
+}
+
+/* Mobile Tweak: links stack above the logo */
+@media (max-width: 760px) {
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px 25px;
+    }
+    .logo img {
+        height: auto;
+        width: 100%;
+        max-width: 320px; /* keeps the logo inside the screen on phones */
+    }
+    .nav-links,
+    .navbar > .nav-links:first-child,
+    .nav-right {
+        gap: 16px;
+        padding-left: 0;
+        padding-right: 0;
+        justify-content: center;
+    }
+    .nav-links a {
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+    /* Logo drops onto its own row below all the links */
+    .logo {
+        order: 1;
+        flex-basis: 100%;
+    }
 }
 
 .video-grid {
@@ -217,4 +272,166 @@ body {
         max-width: 400px;
         margin-bottom: 40px;
     }
+}
+
+/* ===== OTHER PRODS. PAGE ===== */
+
+/* Pushes the whole page content toward the right */
+.other-container {
+    margin: 40px 0 100px 0;
+    padding: 0 40px 0 12vw;
+}
+
+.page-title {
+    margin: 0 0 60px 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* Every project is indented the same amount compared to the page title */
+.prod-item {
+    max-width: 720px;
+    margin: 0 0 90px 60px; /* 60px = indent. Change to taste */
+}
+
+.prod-name {
+    margin: 0 0 15px 0;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.prod-points {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+/* Reserved space for three pictures under each project */
+.prod-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.photo-slot,
+.prod-photos img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    display: block;
+}
+
+/* Empty placeholder look. It disappears once a real <img> replaces it */
+.photo-slot {
+    border: 1px dashed rgba(252, 245, 229, 0.25);
+    box-sizing: border-box;
+}
+
+.prod-photos img {
+    object-fit: cover;
+}
+
+/* Phones: smaller staircase, stacked photos */
+@media (max-width: 700px) {
+    .other-container {
+        padding: 0 20px;
+    }
+    .prod-item {
+        margin-left: 24px;
+    }
+    .prod-photos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== PHOTOGRAPHY PAGE ===== */
+
+.photo-container {
+    max-width: 1200px;
+    margin: 40px auto 100px;
+    padding: 0 20px;
+}
+
+/* Masonry-style columns: photos keep their own shape instead of being cropped */
+.photo-gallery {
+    column-count: 3;
+    column-gap: 16px;
+}
+
+.photo-gallery img,
+.gallery-slot {
+    width: 100%;
+    display: block;
+    margin: 0 0 16px 0;
+    border-radius: 4px;
+    break-inside: avoid;
+}
+
+/* Empty placeholder boxes. They disappear once a real <img> replaces them */
+.gallery-slot {
+    box-sizing: border-box;
+    aspect-ratio: 4 / 3;
+    border: 1px dashed rgba(252, 245, 229, 0.25);
+}
+
+.gallery-slot:nth-child(3n + 2) {
+    aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 900px) {
+    .photo-gallery {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .photo-gallery {
+        column-count: 1;
+    }
+}
+
+/* ===== INVERTED (LIGHT) THEME =====
+   Add class="theme-light" to the <body> of any page to flip it:
+   cream background, near-black text. Used on the BUSINESS page. */
+
+body.theme-light {
+    background-color: #FCF5E5;
+    color: #0B0F0F;
+}
+
+body.theme-light .navbar {
+    background-color: #FCF5E5;
+}
+
+body.theme-light .nav-links a {
+    color: #0B0F0F;
+    border-bottom-color: #0B0F0F;
+}
+
+/* Orange hover and active states stay the same */
+body.theme-light .nav-links a:hover,
+body.theme-light .nav-links a.active {
+    color: #FF8C00;
+    border-bottom-color: #FF8C00;
+}
+
+/* The logo is a cream PNG with a transparent background, so turn it black */
+body.theme-light .logo img {
+    filter: brightness(0);
+}
+
+body.theme-light .bio-text h2,
+body.theme-light .bio-text p,
+body.theme-light .socials a {
+    color: #0B0F0F;
+}
+
+body.theme-light .socials a:hover {
+    color: #FF8C00;
+}
+
+body.theme-light .button:hover {
+    background-color: #FF8C00;
+    color: #FCF5E5;
 }
